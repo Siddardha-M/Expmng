@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExpenseFlow</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">ExpenseFlow</div>
+  <button data-v="dash" class="on"><i>⌂</i>Home</button>
+  <button data-v="hist"><i>≡</i>History</button>
+  <button data-v="budget"><i>◔</i>Budget</button>
+  <button data-v="reports"><i>▥</i>Reports</button>
+  <button data-v="data"><i>⚙</i>Data</button>
+</nav>
+<main>
+<header><h1 id="title">Home</h1><button id="theme" class="ghost" aria-label="Toggle theme">◐</button></header>
+
+<section class="view" id="v-dash">
+  <div class="cards">
+    <div class="card big"><small>Total balance</small><b id="dBal"></b></div>
+    <div class="card inc"><small>Total income</small><b id="dInc"></b></div>
+    <div class="card exp"><small>Total expenses</small><b id="dExp"></b></div>
+    <div class="card"><small>Saved this month</small><b id="dSav"></b></div>
+  </div>
+  <div class="card"><h2>Last 6 months</h2><div class="cv"><canvas id="cDash"></canvas></div></div>
+  <div class="card"><h2>Recent transactions</h2><ul class="list" id="dRecent"></ul></div>
+</section>
+
+<section class="view" id="v-hist" hidden>
+  <div class="card filters">
+    <input id="q" type="search" placeholder="Search transactions">
+    <select id="fType"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+    <select id="fCat"></select>
+    <select id="fSub"></select>
+    <select id="fPeriod">
+      <option value="">All time</option><option value="today">Today</option><option value="yesterday">Yesterday</option>
+      <option value="week">This week</option><option value="month">This month</option><option value="last">Last month</option><option value="custom">Custom range</option>
+    </select>
+    <span id="fRange" hidden><input type="date" id="fFrom"><input type="date" id="fTo"></span>
+    <select id="fSort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+  </div>
+  <div class="card"><ul class="list" id="hList"></ul></div>
+</section>
+
+<section class="view" id="v-budget" hidden>
+  <div class="card"><h2>This month</h2>
+    <label>Monthly spending limit <input type="number" id="bMonthly" min="0" step="any" placeholder="0 = no limit"></label>
+    <div id="bTotal"></div>
+  </div>
+  <div class="card"><h2>Category limits</h2><div id="bCats"></div></div>
+</section>
+
+<section class="view" id="v-reports" hidden>
+  <div class="card"><label>Month <input type="month" id="rMonth"></label>
+    <div class="cards" style="margin-top:12px">
+      <div class="card inc"><small>Income</small><b id="rInc"></b></div>
+      <div class="card exp"><small>Expenses</small><b id="rExp"></b></div>
+      <div class="card"><small>Net</small><b id="rNet"></b></div>
+    </div>
+  </div>
+  <div class="card"><h2>Expenses by category</h2><div class="cv"><canvas id="cPie"></canvas></div><ul class="list" id="rCats"></ul></div>
+  <div class="card"><h2>Income vs expenses</h2><div class="cv"><canvas id="cRep"></canvas></div></div>
+</section>
+
+<section class="view" id="v-data" hidden>
+  <div class="card"><h2>Backup</h2>
+    <div class="row"><button id="xJson">Export JSON</button><button id="xCsv">Export CSV</button>
+    <button id="iBtn">Import JSON</button><input type="file" id="iFile" accept="application/json,.json" hidden></div>
+  </div>
+  <div class="card"><h2>Add category</h2>
+    <div class="row">
+      <select id="mType"><option value="expense">Expense</option><option value="income">Income</option></select>
+      <input id="mCat" list="mCats" placeholder="Category"><datalist id="mCats"></datalist>
+      <input id="mSub" placeholder="Subcategory (optional)">
+      <button id="mAdd">Add</button>
+    </div>
+  </div>
+  <div class="card"><h2>Danger zone</h2><button id="clear" class="danger">Clear all data</button></div>
+</section>
+</main>
+
+<button id="fab" aria-label="Add transaction">+</button>
+
+<dialog id="dlg">
+  <form id="tf" novalidate>
+    <h2 id="dTitle">Add transaction</h2>
+    <div class="seg"><label><input type="radio" name="type" value="expense" checked><span>Expense</span></label><label><input type="radio" name="type" value="income"><span>Income</span></label></div>
+    <label>Amount <input id="fAmt" type="number" min="0" step="any" inputmode="decimal" required></label>
+    <label>Date <input id="fDate" type="date" required></label>
+    <label>Category <span class="row"><select id="fCategory"></select><button type="button" id="newCat" class="ghost">+ New</button></span></label>
+    <label>Subcategory <span class="row"><select id="fSubcat"></select><button type="button" id="newSub" class="ghost">+ New</button></span></label>
+    <label>Payment method <select id="fMethod"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>
+    <label>Description <input id="fDesc" maxlength="120" placeholder="Optional"></label>
+    <p id="err" class="err" role="alert"></p>
+    <div class="row end"><button type="button" id="cancel" class="ghost">Cancel</button><button type="submit">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="assets/js/chart.umd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
